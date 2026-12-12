@@ -167,7 +167,7 @@ def ignore_check_source(request: AuthenticatedHttpRequest, check_id):
     flags = unit.get_unit_flags()
     if ignore not in flags:
         flags.merge(ignore)
-        unit.update_extra_flags(flags.format(), request.user)
+        unit.update_extra_flags(flags.format_for_storage(), request.user)
 
     # response for AJAX
     return JsonResponse(

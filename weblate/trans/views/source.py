@@ -94,7 +94,7 @@ def edit_context(request: AuthenticatedHttpRequest, pk):
             flags.remove(flag)
         else:
             flags.merge(flag)
-        extra_flags = flags.format()
+        extra_flags = flags.format_for_storage()
         if reason := target.get_flag_action_error(action, flag, extra_flags):
             messages.error(request, reason)
             return redirect_next(request.POST.get("next"), unit.get_absolute_url())
@@ -106,7 +106,7 @@ def edit_context(request: AuthenticatedHttpRequest, pk):
             unit.store_old_unit(unit)
             flags = unit.get_unit_flags()
             flags.remove(flag)
-            unit.update_extra_flags(flags.format(), request.user)
+            unit.update_extra_flags(flags.format_for_storage(), request.user)
     elif "edit_flags" in request.POST:
         if not any(
             request.user.has_perm("meta:unit.flag", item.translation)

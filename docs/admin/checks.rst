@@ -50,6 +50,12 @@ in the string. For example:
 
    placeholders:"special:value":"other value", regex:.*
 
+A flag list can contain up to 1,024 unquoted commas and colons in total.
+Separators between empty entries count toward this limit. Commas and colons
+inside quoted values do not count. The limit applies separately to each
+saved list. Effective flags can exceed it when Weblate combines inherited
+and local settings.
+
 Both single and double quotes are accepted, special characters are being escaped using backslash:
 
 .. code-block:: text

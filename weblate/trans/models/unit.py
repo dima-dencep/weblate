@@ -1689,7 +1689,7 @@ class Unit(models.Model, LoggerMixin):
                 "note": note,
                 "location": location,
                 "explanation": explanation,
-                "flags": flags.format(),
+                "flags": flags.format_for_storage(),
                 "details": {"tbx_terms": deepcopy(source_terms), "tbx_flags": tbx_flags}
                 if source_terms is not None
                 else {},
@@ -1747,7 +1747,7 @@ class Unit(models.Model, LoggerMixin):
             source_unit.source_updated = True
             source_unit.location = location
             source_unit.explanation = explanation
-            source_unit.flags = flags.format()
+            source_unit.flags = flags.format_for_storage()
             source_unit.note = note
             if (
                 same_flags
@@ -2050,7 +2050,7 @@ class Unit(models.Model, LoggerMixin):
         self.location = location
         if (not same_data and not preserve_pending_target) or not supports_explanation:
             self.explanation = explanation
-        self.flags = flags.format()
+        self.flags = flags.format_for_storage()
         self.source = source
         if not same_data and not preserve_pending_target:
             self.target = target
@@ -3811,7 +3811,7 @@ class Unit(models.Model, LoggerMixin):
         if extra_flags is None:
             flags = self.get_unit_flags()
             flags.merge(flag)
-            extra_flags = flags.format()
+            extra_flags = flags.format_for_storage()
         if self.extra_flags != extra_flags and self._introduces_glossary_flag_conflict(
             extra_flags
         ):
